@@ -1,0 +1,159 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #f0f8ff 0%, #eaf3ff 100%);
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Wrapper buat posisi tengah */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container utama (lebih lebar & bersih) */
+.container {
+    background: #ffffff;
+    padding: 50px 70px;
+    border-radius: 20px;
+    width: 750px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-3px);
+}
+
+h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #005baa;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #5f7ea6;
+    margin-bottom: 30px;
+}
+
+/* Grid dua kolom untuk input */
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+/* Label dan select */
+label {
+    font-weight: 600;
+    color: #004080;
+    margin-bottom: 5px;
+}
+
+select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #aaccee;
+    background-color: #f9fcff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Tombol Prediksi */
+.btn {
+    margin-top: 25px;
+    padding: 12px;
+    width: 100%;
+    background: linear-gradient(90deg, #007bff, #00aaff);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg, #006fe6, #0090e6);
+    transform: scale(1.03);
+}
+
+/* Hasil Prediksi */
+.result-box {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.result-safe {
+    background-color: #e9fce9;
+    border-left: 6px solid #2e7d32;
+    color: #2e7d32;
+}
+
+.result-danger {
+    background-color: #ffeaea;
+    border-left: 6px solid #c62828;
+    color: #c62828;
+}
+
+.info-box {
+    background: #f4f9ff;
+    border-left: 4px solid #007bff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    text-align: justify;
+    color: #003366;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+/* Tombol reset */
+.reset-btn {
+    margin-top: 10px;
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 30px 20px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi Keselamatan Penumpang Pesawat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <h1>🛫 Prediksi Keselamatan Penumpang Pesawat</h1>
+            <p class="subtitle">Masukkan data di bawah ini untuk melihat kemungkinan keselamatan penumpang</p>
+
+            <form action="/predict" method="POST" class="form-box">
+                <div class="row">
+                    <div class="col">
+                        <label>Jumlah Penumpang di Pesawat (Aboard)</label>
+                        <select name="aboard" required>
+                            <option value="10">10</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="150">150</option>
+                            <option value="200">200</option>
+                            <option value="250">250</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Jumlah Korban di Pesawat (Fatalities)</label>
+                        <select name="fatalities" required>
+                            <option value="0">0</option>
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="150">150</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <label>Jumlah Korban di Darat (Ground)</label>
+                        <select name="ground" required>
+                            <option value="0">0</option>
+                            <option value="5">5</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label>Tahun Kejadian</label>
+                        <select name="year" required>
+                            <option value="1950">1950</option>
+                            <option value="1970">1970</option>
+                            <option value="1990">1990</option>
+                            <option value="2000">2000</option>
+                            <option value="2010">2010</option>
+                            <option value="2020">2020</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Prediksi Sekarang</button>
+            </form>
+
+            {% if result %}
+            <div class="result-box {{ color }}">
+                <h2>Hasil Prediksi:</h2>
+                <p>{{ result }}</p>
+
+                <div class="info-box">
+                     {% if "TIDAK SELAMAT" in result %}
+                         <p>⚠️ Berdasarkan data yang kamu masukkan, penumpang <b>berisiko tinggi tidak selamat</b>. 
+                          Jumlah korban yang besar atau kecelakaan di tahun-tahun dengan tingkat keselamatan rendah menjadi penyebab utamanya.</p>
+                      {% elif "SELAMAT" in result %}
+                        <p>✅ Berdasarkan data yang kamu masukkan, penumpang <b>kemungkinan besar selamat</b>. 
+                          Faktor seperti sedikitnya jumlah korban dan tahun kejadian yang lebih baru mendukung peluang keselamatan.</p>
+                      {% else %}
+                        <p>ℹ️ Tidak dapat ditentukan secara pasti berdasarkan data yang kamu masukkan.</p>
+                      {% endif %}
+                </div>
+
+                <form action="/" method="GET">
+                    <button type="submit" class="reset-btn">🔁 Coba Ulang</button>
+                </form>
+            </div>
+            {% endif %}
+
+            <h2>📊 Jumlah Kecelakaan Pesawat per Tahun</h2>
+            <canvas id="crashChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const tahunData = JSON.parse('{{ tahun | safe }}');
+        const jumlahData = JSON.parse('{{ jumlah | safe }}');
+
+        const ctx = document.getElementById('crashChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: tahunData,
+                datasets: [{
+                    label: 'Jumlah Kecelakaan Pesawat per Tahun',
+                    data: jumlahData,
+                    borderColor: '#007bff',
+                    backgroundColor: 'rgba(0,123,255,0.25)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#007bff',
+                    pointBorderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Tahun' },
+                        ticks: { maxRotation: 45, minRotation: 45 }
+                    },
+                    y: {
+                        title: { display: true, text: 'Jumlah Kecelakaan' },
+                        beginAtZero: true,
+                        suggestedMax: 120
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
